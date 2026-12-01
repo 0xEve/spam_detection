@@ -1,27 +1,20 @@
-
 import os
 import joblib
 from flask import Flask, request, jsonify, render_template_string
-
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "spam_model.joblib")
 
 if not os.path.exists(MODEL_PATH):
-    raise FileNotFoundError(
-        f"\nfile doesn't exist\n"
-    )
+    raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
 
 bundle = joblib.load(MODEL_PATH)
 tfidf = bundle["tfidf"]
 model = bundle["model"]
 TEST_ACCURACY = bundle["accuracy"]
 
-print(f"[spam-checker] model loaded — held-out test accuracy: {TEST_ACCURACY}%")
+print(f"Model loaded, test accuracy: {TEST_ACCURACY}%")
 
-# ------------------------------------------------------------------
-# 2. Flask app
-# ------------------------------------------------------------------
 app = Flask(__name__)
 
 HTML_PAGE = """<!DOCTYPE html>
